@@ -150,6 +150,7 @@ const lang = ref<Language>((localStorage.getItem('app_lang') as Language) || 'en
 const theme = ref<Theme>((localStorage.getItem('app_theme') as Theme) || 'light');
 const currentTab = ref<Tab>('home');
 const isDrawerOpen = ref(false);
+const logoPath = './assets/logo.png'
 
 // Form State
 const contactName = ref('');
@@ -189,8 +190,9 @@ const handleContactSubmit = (e: Event) => {
         
         <!-- Logo and Brand -->
         <div class="flex items-center space-x-3 cursor-pointer" @click="currentTab = 'home'">
-          <div class="w-10 h-10 rounded-xl bg-[var(--accent)] flex items-center justify-center text-white font-bold text-xl shadow-md">
-            E
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-md">
+            <!-- <div class="w-10 h-10 rounded-xl bg-[var(--accent)] flex items-center justify-center shadow-md overflow-hidden"> -->
+            <img :src="logoPath" alt="Logo" class="w-10 h-10 object-contain" />
           </div>
           <span class="font-bold text-lg tracking-tight text-(--text-h)">Mister Bukhari</span>
         </div>
