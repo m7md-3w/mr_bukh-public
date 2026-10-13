@@ -2,6 +2,7 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "es2023",
+
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
     "types": ["vite/client"],
@@ -14,13 +15,26 @@
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
-    "jsx": "react-jsx",
+    // "jsx": "react-jsx",
 
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    
+    "outDir": "./dist",
+    "removeComments": true,
+    "noEmitOnError": true,
+
+    // My Configs
+    "useDefineForClassFields": true,
+    "strict": true,
+    "jsx": "preserve",         /* <--- Must be 'preserve' for Vue, NOT 'react-jsx' */
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true
   },
   "include": ["src"]
+  // "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue"]
 }
