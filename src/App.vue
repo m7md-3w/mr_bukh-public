@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { url } from 'inspector';
 import { ref, watch } from 'vue';
 
-type Language = 'en' | 'ar';
+type Language = 'En' | 'Ar';
 type Theme = 'light' | 'dark';
 type Tab = 'home' | 'visit' | 'services' | 'about' | 'faq' | 'legal' | 'contact';
 
@@ -13,7 +14,7 @@ interface LocationItem {
   addressAr: string;
   phone: string;
   mapUrl: string;
-  logoSvg: string;
+  logo: string;
 }
 
 interface ServiceItem {
@@ -23,14 +24,17 @@ interface ServiceItem {
   descEn: string;
   descAr: string;
   price: string;
-  imageUrl: string;
+  imageName: string;
 }
 
+const logoPath = new URL('./assets/logo.png', import.meta.url).href
+
 const translations = {
-  en: {
+  En: {
     home: 'Home',
     visitUs: 'Visit Us',
     services: 'Services',
+    serviceParagraph: 'Browse our services.',
     aboutUs: 'About Us',
     faq: 'FAQs',
     legal: 'Legal & Privacy',
@@ -54,11 +58,13 @@ const translations = {
     message: 'Your Message',
     send: 'Send Message',
     messageSent: 'Thank you! Your message has been saved locally.',
+    visitUsSubtitile: 'Explore our branch locations, contact numbers, and get instant directions.'
   },
-  ar: {
+  Ar: {
     home: 'الرئيسية',
     visitUs: 'زورونا',
     services: 'خدماتنا',
+    serviceParagraph: '.تصفحوا جميع الخدمات المقدمه هنا',
     aboutUs: 'من نحن',
     faq: 'الأسئلة الشائعة',
     legal: 'الشروط والأحكام',
@@ -82,59 +88,60 @@ const translations = {
     message: 'رسالتك',
     send: 'إرسال الرسالة',
     messageSent: 'شكراً لك! تم حفظ رسالتك محلياً بنجاح.',
+    visitUsSubtitile: 'اكتشفوا فروعنا, مواقعها, ارقام التواصل, واحصلوا على الموقع بشكل فوري'
   }
 };
 
 const localLocations: LocationItem[] = [
   {
     id: 'loc-1',
-    nameEn: 'Main Downtown Branch',
-    nameAr: 'فرع وسط المدينة الرئيسي',
-    addressEn: '100 King Fahd Road, Riyadh, Saudi Arabia',
-    addressAr: '100 طريق الملك فهد، الرياض، المملكة العربية السعودية',
+    nameEn: 'Branch No.1',
+    nameAr: 'فرع رقم 1',
+    addressEn: 'King Fahd Road, Hautat Sudair',
+    addressAr: 'طريق الملك فهد, حوطة سدير',
     phone: '+966 11 234 5678',
     mapUrl: 'https://maps.google.com',
-    logoSvg: '🏢'
+    logo: logoPath
   },
   {
     id: 'loc-2',
-    nameEn: 'Northern Business Hub',
-    nameAr: 'مركز الأعمال الشمالي',
-    addressEn: '45 Olaya District, Riyadh, Saudi Arabia',
-    addressAr: '45 حي العليا، الرياض، المملكة العربية السعودية',
+    nameEn: 'Main Branch',
+    nameAr: 'الفرع الرئيسي',
+    addressEn: 'Olaya District, Riyadh, Saudi Arabia',
+    addressAr: 'حي العليا، الرياض، المملكة العربية السعودية',
     phone: '+966 11 876 5432',
     mapUrl: 'https://maps.google.com',
-    logoSvg: '🏛️'
+    logo: logoPath
   }
 ];
 
 const localServices: ServiceItem[] = [
   {
     id: 'serv-1',
-    titleEn: 'Strategic Business Consulting',
-    titleAr: 'استشارات الأعمال الإستراتيجية',
-    descEn: 'Comprehensive guidance on corporate structuring, market entry, and operational efficiency.',
-    descAr: 'إرشادات شاملة حول هيكلة الشركات، ودخول السوق، والكفاءة التشغيلية.',
-    price: '$1,200 / session',
-    imageUrl: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80'
+    titleEn: 'Service 1',
+    titleAr: 'خدمه 1',
+    descEn: 'Service 1 description',
+    descAr: '.وصف خدمه 1',
+    price: '⃁50',
+    imageName: "service",
   },
   {
     id: 'serv-2',
-    titleEn: 'Digital Transformation Audit',
-    titleAr: 'تدقيق التحول الرقمي',
-    descEn: 'Evaluate your legacy workflows and transition seamlessly into modern cloud architectures.',
-    descAr: 'تقييم سير العمل القديم والانتقال بسلاسة إلى بنيات السحابة الحديثة.',
-    price: '$2,500 / project',
-    imageUrl: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80'
+    titleEn: 'Service 2',
+    titleAr: 'خدمه 2',
+    descEn: 'Service 2 description.',
+    descAr: '.وصف خدمه 2',
+    price: '⃁25',
+    imageName: "service",
   },
   {
     id: 'serv-3',
-    titleEn: 'Enterprise Security Compliance',
-    titleAr: 'امتثال أمن المؤسسات',
-    descEn: 'Rigorous security reviews and policy enforcement to safeguard critical assets.',
-    descAr: 'مراجعات أمنية صارمة وتطبيق السياسات لحماية الأصول الحيوية.',
-    price: '$3,100 / audit',
-    imageUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80'
+    titleEn: 'Service 3',
+    titleAr: 'خدمه 3',
+    descEn: 'Service 3 description.',
+    descAr: '.وصف خدمه 3',
+    price: '⃁10',
+    imageName: "service",
   }
 ];
 
@@ -146,11 +153,22 @@ const partnersList = [
 ];
 
 // Reactive State
-const lang = ref<Language>((localStorage.getItem('app_lang') as Language) || 'en');
+const lang = ref<Language>((localStorage.getItem('app_lang') as Language) || 'Ar');
 const theme = ref<Theme>((localStorage.getItem('app_theme') as Theme) || 'light');
-const currentTab = ref<Tab>('home');
+// const currentTab = ref<Tab>('home');
+const currentTab = ref(localStorage.getItem('current_tab') || 'home');
 const isDrawerOpen = ref(false);
-const logoPath = './assets/logo.png'
+
+// const servicePath = new URL(translations.)
+
+const getLocalizedText = (service: ServiceItem, key: 'title' | 'desc'): string => {
+  return service[`${key}${lang.value}`];
+};
+
+const getLocalized = (service: ServiceItem): string => {
+  const fileName = `${service.imageName}${lang.value}.png`;
+  return new URL(`/src/assets/${fileName}`, import.meta.url).href;
+};
 
 // Form State
 const contactName = ref('');
@@ -159,9 +177,13 @@ const contactMsg = ref('');
 const submitted = ref(false);
 
 // Watchers for side-effects
+watch(currentTab, (newTab) => {
+  localStorage.setItem('current_tab', newTab);
+});
+
 watch(lang, (newLang) => {
   localStorage.setItem('app_lang', newLang);
-  document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = newLang === 'Ar' ? 'rtl' : 'ltr';
   document.documentElement.lang = newLang;
 }, { immediate: true });
 
@@ -176,41 +198,66 @@ const handleContactSubmit = (e: Event) => {
 };
 </script>
 
+<style scoped>
+.service-image {
+  width: 100%;             /* Fits the width of its container */
+  aspect-ratio: 16 / 9;    /* Enforces a wide widescreen ratio (or use 1 / 1 for a square) */
+  object-fit: scale-down;       /* Crops the image cleanly to fill the box without distorting */
+  border-radius: 8px;      /* Optional: clean rounded edges */
+}
+</style>
+
+<style scoped>
+.logo-image {
+  max-width: 10;
+  max-height: 10;
+  width: 100%;             /* Fits the width of its container */
+  height: 100%;
+  aspect-ratio: 1 / 1;    /* Enforces a wide widescreen ratio (or use 1 / 1 for a square) */
+  object-fit: scale-down;       /* Crops the image cleanly to fill the box without distorting */
+}
+</style>
+
 <template>
-  <div class="min-h-screen flex flex-col transition-colors duration-200 bg-[var(--bg)] text-[var(--text)]" :style="{
-    backgroundImage: theme === 'dark' 
-      ? 'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)' 
-      : 'radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px)',
-    backgroundSize: '24px 24px'
-  }">
-    
+  <div
+    id="root"
+    class="min-h-screen flex flex-col transition-colors duration-200 bg-[var(--bg)] text-[var(--text)]"
+    :class="theme"
+    >
+
     <!-- Navbar -->
-    <header dir="ltr" class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-200 bg-[var(--bg)]/90 border-[var(--border)] text-[var(--text)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        
+    <header dir="ltr" class="w-full sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-200 bg-[var(--bg)]/90 border-[var(--border)] text-[var(--text)]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
         <!-- Logo and Brand -->
         <div class="flex items-center space-x-3 cursor-pointer" @click="currentTab = 'home'">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-md">
             <!-- <div class="w-10 h-10 rounded-xl bg-[var(--accent)] flex items-center justify-center shadow-md overflow-hidden"> -->
-            <img :src="logoPath" alt="Logo" class="w-10 h-10 object-contain" />
+            <img :src="logoPath" alt="Logo" class="logo-image"
+            />
+            <!-- class="w-10 h-10 object-contain" -->
           </div>
-          <span class="font-bold text-lg tracking-tight text-(--text-h)">Mister Bukhari</span>
+          <span>
+            <span class="font-bold text-lg tracking-tight text-(--accent)">Mister </span>
+            <span class="font-bold text-lg tracking-tight text-(--accent-border)">Bukhari</span>
+          </span>
+          <!-- <span class="font-bold text-lg tracking-tight text-(--text-h)">Mister Bukhari</span> -->
         </div>
 
         <!-- Desktop Nav Items -->
         <nav    class  = "hidden md:flex items-center gap-8 font-medium">
-        <button @click = "currentTab = 'visit'"    :class = "{ 'text-[var(--accent)] text-lg font-semibold': currentTab === 'visit'    }" class = "transition-colors hover:text-[var(--accent)]">{{ translations[lang].visitUs }}</button>
-        <button @click = "currentTab = 'home'"     :class = "{ 'text-[var(--accent)] text-lg font-semibold': currentTab === 'home'     }" class = "transition-colors hover:text-[var(--accent)]">{{ translations[lang].home }}</button>
-        <button @click = "currentTab = 'services'" :class = "{ 'text-[var(--accent)] text-lg font-semibold': currentTab === 'services' }" class = "transition-colors hover:text-[var(--accent)]">{{ translations[lang].services }}</button>
+        <button @click = "currentTab = 'visit'"    :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'visit'    }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].visitUs }}</button>
+        <button @click = "currentTab = 'home'"     :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'home'     }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].home }}</button>
+        <button @click = "currentTab = 'services'" :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'services' }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].services }}</button>
         </nav>
 
         <!-- Controls -->
         <div class="flex items-center space-x-3">
           <button 
-            @click="lang = lang === 'en' ? 'ar' : 'en'"
+            @click="lang = lang === 'En' ? 'Ar' : 'En'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] hover:bg-[var(--accent-bg)] text-[var(--text)] transition-all"
           >
-            {{ lang === 'en' ? 'العربية' : 'English' }}
+            {{ lang === 'En' ? 'العربية' : 'English' }}
           </button>
 
           <button 
@@ -248,10 +295,10 @@ const handleContactSubmit = (e: Event) => {
             {{ theme === 'light' ? '🌙' : '☀️' }}
           </button>
           <button 
-            @click="lang = lang === 'en' ? 'ar' : 'en'"
+            @click="lang = lang === 'En' ? 'Ar' : 'En'"
             class="px-4 py-2 rounded-lg text-xs font-bold border border-[var(--border)] hover:bg-[var(--accent-bg)] text-[var(--text)] transition-all"
           >
-            {{ lang === 'en' ? 'العربية' : 'English' }}
+            {{ lang === 'En' ? 'العربية' : 'English' }}
           </button>
           <button @click="isDrawerOpen = false" class="p-2 rounded-lg hover:bg-[var(--accent-bg)] text-[var(--text)]">✕</button>
         </div>
@@ -274,12 +321,11 @@ const handleContactSubmit = (e: Event) => {
 
     <!-- Main Content Views -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-      
       <!-- Home View -->
       <div v-if="currentTab === 'home'" class="space-y-12 py-8">
-        <div class="rounded-3xl p-8 sm:p-12 border shadow-lg transition-all bg-[var(--bg)] border-[var(--border)]">
-          <div class="max-w-3xl space-y-6">
-            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--accent-bg)] text-[var(--accent)]">
+        <div class="page-content items-center justify-center rounded-3xl p-8 sm:p-12 border shadow-lg transition-all bg-[var(--bg)] border-[var(--border)]">
+          <div class="items-center justify-center max-w-3xl space-y-6">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--accent-bg)] text-(--accent)">
               Enterprise Grade Template
             </span>
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-h)]">
@@ -288,7 +334,7 @@ const handleContactSubmit = (e: Event) => {
             <p class="text-lg opacity-80 leading-relaxed">
               {{ translations[lang].welcomeSubtitle }}
             </p>
-            <div class="flex flex-wrap gap-4 pt-4">
+            <div class="items-center justify-center flex flex-wrap gap-4 pt-4">
               <button @click="currentTab = 'services'" class="px-6 py-3 rounded-xl font-semibold bg-[var(--accent)] hover:opacity-90 text-white shadow-lg transition-transform hover:-translate-y-0.5">
                 {{ translations[lang].exploreServices }}
               </button>
@@ -299,7 +345,7 @@ const handleContactSubmit = (e: Event) => {
           </div>
         </div>
 
-        <div class="space-y-6">
+        <div class="space-y-4 pt-6">
           <h2 class="text-2xl font-bold text-center text-[var(--text-h)]">{{ translations[lang].ourPartners }}</h2>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div v-for="(partner, idx) in partnersList" :key="idx" class="p-6 rounded-2xl border text-center flex flex-col items-center justify-center space-y-2 shadow-sm bg-[var(--bg)] border-[var(--border)]">
@@ -311,22 +357,25 @@ const handleContactSubmit = (e: Event) => {
       </div>
 
       <!-- Visit View -->
-      <div v-if="currentTab === 'visit'" class="space-y-8 py-8">
+      <div v-if="currentTab === 'visit'" dir="ltr" class="space-y-8 py-8">
         <div>
           <h1 class="text-3xl font-extrabold text-[var(--text-h)]">{{ translations[lang].visitUs }}</h1>
-          <p class="opacity-80 mt-2">Explore our branch locations, contact numbers, and get instant directions.</p>
+          <p class="opacity-80 mt-2">{{ translations[lang].visitUsSubtitile }}.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div v-for="loc in localLocations" :key="loc.id" class="rounded-2xl p-6 border shadow-md flex flex-col justify-between space-y-4 bg-[var(--bg)] border-[var(--border)]">
-            <div class="flex items-start space-x-4">
-              <div class="text-4xl p-3 rounded-xl bg-[var(--accent-bg)]">{{ loc.logoSvg }}</div>
+          <div v-for="loc in localLocations" :key="loc.id" class="rounded-2xl p-6 border shadow-md flex flex-col space-y-4 bg-[var(--bg)] border-[var(--border)]">
+            <div dir="ltr" class="flex items-center justify-center space-x-4">
+
+              <!-- <div class="text-4xl p-3 rounded-xl bg-[var(--accent-bg)]">{{ loc.logo }}</div> -->
+              <img :src="loc.logo" alt="Logo" class="w-16 h-16 object-contain" />
+
               <div class="space-y-1">
-                <h3 class="text-xl font-bold text-[var(--text-h)]">{{ lang === 'ar' ? loc.nameAr : loc.nameEn }}</h3>
-                <p class="text-sm opacity-70">{{ lang === 'ar' ? loc.addressAr : loc.addressEn }}</p>
+                <h3 class="text-xl font-bold text-[var(--text-h)]">{{ lang === 'Ar' ? loc.nameAr : loc.nameEn }}</h3>
+                <p class="text-sm opacity-70">{{ lang === 'Ar' ? loc.addressAr : loc.addressEn }}</p>
               </div>
             </div>
-            <div class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
-              <a :href="`tel:${loc.phone}`" class="text-sm font-semibold text-[var(--accent)] hover:underline">📞 {{ loc.phone }}</a>
+            <div class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-center gap-12">
+              <a :href="`tel:${loc.phone}`" class="text-sm font-semibold text-(--accent) hover:underline">📞 {{ loc.phone }}</a>
               <a :href="loc.mapUrl" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent)] text-white hover:opacity-90 transition-colors">
                 {{ translations[lang].getDirections }} ↗
               </a>
@@ -336,22 +385,28 @@ const handleContactSubmit = (e: Event) => {
       </div>
 
       <!-- Services View -->
-      <div v-if="currentTab === 'services'" class="space-y-8 py-8">
+      <div v-if="currentTab === 'services'" dir='ltr' class="space-y-8 py-8">
         <div>
           <h1 class="text-3xl font-extrabold text-[var(--text-h)]">{{ translations[lang].services }}</h1>
-          <p class="opacity-80 mt-2">Browse our high-tier offerings and packages designed for peak business efficiency.</p>
+          <p class="opacity-80 mt-2">{{ translations[lang].serviceParagraph }}</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div v-for="service in localServices" :key="service.id" class="rounded-2xl border overflow-hidden shadow-md flex flex-col bg-[var(--bg)] border-[var(--border)]">
-            <img :src="service.imageUrl" :alt="service.titleEn" class="w-full h-48 object-cover" />
+            <img
+            :src="getLocalized(service, 'imageUrl')"
+            :alt="getLocalized(service, 'title')"
+            class="service-image"
+            />
+            <!-- class="w-full h-48 object-fit" -->
+
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-2">
-                <h3 class="text-xl font-bold text-[var(--text-h)]">{{ lang === 'ar' ? service.titleAr : service.titleEn }}</h3>
-                <p class="text-sm opacity-75">{{ lang === 'ar' ? service.descAr : service.descEn }}</p>
+                <h3 class="text-xl font-bold text-[var(--text-h)]">{{ lang === 'Ar' ? service.titleAr : service.titleEn }}</h3>
+                <p class="text-sm opacity-75">{{ lang === 'Ar' ? service.descAr : service.descEn }}</p>
               </div>
               <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between">
                 <span class="text-xs font-semibold opacity-70">{{ translations[lang].priceTag }}</span>
-                <span class="text-lg font-bold text-[var(--accent)]">{{ service.price }}</span>
+                <span class="text-lg font-bold text-(--accent)">{{ service.price }}</span>
               </div>
             </div>
           </div>
@@ -437,16 +492,40 @@ const handleContactSubmit = (e: Event) => {
     </main>
 
     <!-- Floating Contact Button -->
-    <button 
+    <!-- <button 
       @click="currentTab = 'contact'"
-      class="fixed bottom-35 right-4 z-40 bg-[var(--accent)] hover:opacity-90 text-white p-4 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all group"
+      class="fixed bottom-30 right-5 z-40 bg-(--accent) hover:opacity-90 text-white p-4 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all group"
       aria-label="Contact Us"
     >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
       </svg>
-    </button>
+    </button> -->
 
+    <!-- Floating WhatsApp Button -->
+      <a
+        href="https://wa.me/9665000000000?text=Hello,%20I%20need%20help!"
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="
+        fixed bottom-10 right-5 z-50 flex items-center justify-center w-16 h-16 
+        bg-green-500 text-white rounded-full shadow-lg
+        transition-transform duration-150 active:scale-95
+        [@media(hover:hover)]:hover:scale-110 [@media(hover:hover)]:hover:bg-green-600
+        
+        focus:outline-none 
+        focus:ring-4 
+        focus:ring-green-400/50 
+        focus:shadow-[0_0_20px_rgba(34,197,94,0.8)]
+        "
+        aria-label="Chat on WhatsApp"
+      >
+        <!-- WhatsApp SVG Icon -->
+        <svg class="w-10 h-10 fill-current" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+      </a>
+      
     <!-- Footer -->
   <footer dir="ltr" class="border-t mt-16 py-12 transition-colors duration-200 bg-[var(--bg)] border-[var(--border)] text-[var(--text)]">
     <!-- On desktop, create a 3-column grid layout -->
@@ -454,16 +533,19 @@ const handleContactSubmit = (e: Event) => {
       
       <!-- Column 1: Copyright (Pushed to the left) -->
       <div class="flex items-center space-x-3 justify-center md:justify-start shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-white font-bold text-sm">E</div>
+        <!-- <div class="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-white font-bold text-sm">E</div> -->
+        <!-- logoPath -->
+        <img :src="logoPath" alt="Logo" class="w-8 h-8 object-contain" />
+
         <span class="font-bold text-sm text-[var(--text-h)] leading-none">{{ translations[lang].copyright }}</span>
       </div>
 
       <!-- Column 2: Links (Perfectly centered in the middle of the screen) -->
       <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium shrink-0">
-        <button @click="currentTab = 'faq'" class="hover:text-[var(--accent)] transition-colors leading-none">{{ translations[lang].faq }}</button>
-        <button @click="currentTab = 'legal'" class="hover:text-[var(--accent)] transition-colors leading-none">{{ translations[lang].legal }}</button>
-        <button @click="currentTab = 'contact'" class="hover:text-[var(--accent)] transition-colors leading-none">{{ translations[lang].contactUs }}</button>
-        <button @click="currentTab = 'about'" class="hover:text-[var(--accent)] transition-colors leading-none">{{ translations[lang].aboutUs }}</button>
+        <button @click="currentTab = 'faq'" class="hover:text-(--accent) transition-colors leading-none">{{ translations[lang].faq }}</button>
+        <button @click="currentTab = 'legal'" class="hover:text-(--accent) transition-colors leading-none">{{ translations[lang].legal }}</button>
+        <button @click="currentTab = 'contact'" class="hover:text-(--accent) transition-colors leading-none">{{ translations[lang].contactUs }}</button>
+        <button @click="currentTab = 'about'" class="hover:text-(--accent) transition-colors leading-none">{{ translations[lang].aboutUs }}</button>
       </div>
 
       <!-- Column 3: Empty balancing spacer on desktop to guarantee true center alignment -->

@@ -3,7 +3,7 @@
 @theme {
   --color-accent: #f95738;
   --color-accent-bg: rgba(249, 87, 56, 0.1);
-  --color-accent-border: rgba(249, 87, 56, 0.5);
+  --accent-border: rgba(255, 125, 55, 0.829);
   --color-custom-bg: #fff;
   --color-custom-text: #6b6375;
   --color-custom-text-h: #08060d;
@@ -11,18 +11,23 @@
   --color-code-bg: #f4f3ec;
 }
 
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #f95738; /* Red-Orange accent */
-  --accent-bg: rgba(249, 87, 56, 0.1);
-  --accent-border: rgba(249, 87, 56, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+
+/* ==========================================
+   1. LIGHT THEME (Default & Manual .light class)
+   ========================================== */
+:root, 
+.light {
+  --text: #4b5563;        
+  --text-h: #111827;      
+  --bg: #ffffff;          
+  --border: #e5e7eb;      
+  --code-bg: #f3f4f6;     
+  --accent: #c81a28;      
+  --accent-bg: rgba(200, 26, 40, 0.08); 
+  --accent-border: rgba(255, 125, 55, 0.829); 
+  --social-bg: rgba(0, 0, 0, 0.04); 
+  --shadow: rgba(0, 0, 0, 0.08) 0 10px 15px -3px, rgba(0, 0, 0, 0.04) 0 4px 6px -2px;
 
   font: 18px/145% system-ui, 'Segoe UI', Roboto, sans-serif;
   letter-spacing: 0.18px;
@@ -39,6 +44,9 @@
   }
 }
 
+/* ==========================================
+   2. DARK THEME (OS Preference & Manual .dark class)
+   ========================================== */
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
@@ -46,27 +54,49 @@
     --bg: #16171d;
     --border: #3a382e;
     --code-bg: #031bd4;
-    --accent: #f03e0d; /* Bright Orange-Red accent for dark mode */
+    --accent: #c81a28; 
     --accent-bg: rgba(238, 112, 9, 0.15);
-    --accent-border: rgba(246, 171, 10, 0.829);
+    --accent-border: rgba(255, 125, 55, 0.829);
     --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
 }
 
+.dark {
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --bg: #16171d;
+  --border: #3a382e;
+  --code-bg: #031bd4;
+  --accent: #c81a28; 
+  --accent-bg: rgba(238, 112, 9, 0.15);
+  --accent-border: rgba(255, 125, 55, 0.829);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+}
+
 #root {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
   border-inline: 1px solid var(--border);
   min-height: 100svh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
 }
-
+.page-content {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-inline: 1px solid var(--border);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
 body {
   margin: 0;
 }
