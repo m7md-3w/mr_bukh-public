@@ -8,4 +8,10 @@ export default defineConfig({
     vue(),
     tailwindcss()
   ],
+  server: {
+    watch: {
+      // Ignore specific folders or generated files from triggering hot reload
+      ignored: ['/other', '/xlsx']
+    }
+  }
 })

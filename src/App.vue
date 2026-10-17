@@ -1,21 +1,24 @@
 <script setup lang="ts">
-import { url } from 'inspector';
-import { ref, watch } from 'vue';
+// import { url } from 'inspector';
+import { computed, ref, watch } from 'vue';
+import { branchesList, type BranchesListItem } from '../data/branches'
+import { menuList, type MenuListItem } from '../data/menu'
+import { OuterExpressionKinds } from 'typescript';
 
 type Language = 'En' | 'Ar';
 type Theme = 'light' | 'dark';
-type Tab = 'home' | 'visit' | 'services' | 'about' | 'faq' | 'legal' | 'contact';
+// type Tab = 'home' | 'visit' | 'services' | 'about' | 'faq' | 'legal' | 'contact';
 
-interface LocationItem {
-  id: string;
-  nameEn: string;
-  nameAr: string;
-  addressEn: string;
-  addressAr: string;
-  phone: string;
-  mapUrl: string;
-  logo: string;
-}
+// interface LocationItem {
+//   id: string;
+//   nameEn: string;
+//   nameAr: string;
+//   addressEn: string;
+//   addressAr: string;
+//   phone: string;
+//   mapUrl: string;
+//   logo: string;
+// }
 
 interface ServiceItem {
   id: string;
@@ -26,8 +29,6 @@ interface ServiceItem {
   price: string;
   imageName: string;
 }
-
-const logoPath = new URL('./assets/logo.png', import.meta.url).href
 
 const translations = {
   En: {
@@ -45,6 +46,7 @@ const translations = {
     exploreServices: 'Explore Services',
     findBranches: 'Find Branches',
     ourPartners: 'Our Trusted Partners & Supporters',
+    ourTopMeals: 'Our top meals!',
     mainOffice: 'Main Corporate Headquarters',
     callUs: 'Call Us',
     getDirections: 'Get Directions',
@@ -58,7 +60,11 @@ const translations = {
     message: 'Your Message',
     send: 'Send Message',
     messageSent: 'Thank you! Your message has been saved locally.',
-    visitUsSubtitile: 'Explore our branch locations, contact numbers, and get instant directions.'
+    visitUsSubtitile: 'Explore our branch locations, contact numbers, and get instant directions.',
+
+    menu: 'Menu',
+    menuParagraph: 'You can browser our catalogue in here'
+  
   },
   Ar: {
     home: 'الرئيسية',
@@ -75,6 +81,7 @@ const translations = {
     exploreServices: 'استكشف الخدمات',
     findBranches: 'ابحث عن الفروع',
     ourPartners: 'شركاؤنا وداعمونا الموثوقون',
+    ourTopMeals: '!أفضل الوجبات',
     mainOffice: 'المقر الرئيسي للشركات',
     callUs: 'اتصل بنا',
     getDirections: 'الحصول على الاتجاهات',
@@ -88,33 +95,42 @@ const translations = {
     message: 'رسالتك',
     send: 'إرسال الرسالة',
     messageSent: 'شكراً لك! تم حفظ رسالتك محلياً بنجاح.',
-    visitUsSubtitile: 'اكتشفوا فروعنا, مواقعها, ارقام التواصل, واحصلوا على الموقع بشكل فوري'
+    visitUsSubtitile: 'اكتشفوا فروعنا, مواقعها, ارقام التواصل, واحصلوا على الموقع بشكل فوري',
+    menu: 'المنيو',
+    menuParagraph: 'تستطيع تصفح المنيو هنا'
   }
 };
 
-const localLocations: LocationItem[] = [
-  {
-    id: 'loc-1',
-    nameEn: 'Branch No.1',
-    nameAr: 'فرع رقم 1',
-    addressEn: 'King Fahd Road, Hautat Sudair',
-    addressAr: 'طريق الملك فهد, حوطة سدير',
-    phone: '+966 11 234 5678',
-    mapUrl: 'https://maps.google.com',
-    logo: logoPath
-  },
-  {
-    id: 'loc-2',
-    nameEn: 'Main Branch',
-    nameAr: 'الفرع الرئيسي',
-    addressEn: 'Olaya District, Riyadh, Saudi Arabia',
-    addressAr: 'حي العليا، الرياض، المملكة العربية السعودية',
-    phone: '+966 11 876 5432',
-    mapUrl: 'https://maps.google.com',
-    logo: logoPath
-  }
-];
+// Logo and logo lookup
+const logoDefault: string = new URL('./assets/logo.png', import.meta.url).href
+const Mr_Bukh_logoPath: string = new URL('./assets/logo.png', import.meta.url).href
+const Nakhat_Shawaya_logoPath = new URL('./assets/hero.png', import.meta.url).href
+const Al_hamra_logoPath = new URL('./assets/logo.png', import.meta.url).href
 
+const logoDictionary: Record<string, string> = {
+  'مستر بخاري': Mr_Bukh_logoPath,
+  'نكهة الشواية': Nakhat_Shawaya_logoPath,
+  'الحمراء البخاري': Al_hamra_logoPath
+  // Add as many keywords as your non-devs might write in the sheet
+};
+
+const localLocations: readonly BranchesListItem[] = branchesList.map(loc => {
+  const keyword = loc.logo as string;
+  return {
+    ...loc,
+    // Cast the result to match the exact logo type expected by BranchesListItem
+    logo: (logoDictionary[keyword] || logoDefault) as BranchesListItem['logo']
+  };
+}) as readonly BranchesListItem[];
+
+//   return {
+//     ...loc,
+//     // Look up the keyword, or fall back to a default logo if it doesn't match
+//     logo: logoDictionary[keyword] || logoDefault 
+//   };
+// });
+
+// Services
 const localServices: ServiceItem[] = [
   {
     id: 'serv-1',
@@ -145,12 +161,70 @@ const localServices: ServiceItem[] = [
   }
 ];
 
-const partnersList = [
-  { name: 'Global Tech Corp', logo: '🌐' },
-  { name: 'Apex Solutions', logo: '⚡' },
-  { name: 'Vanguard Systems', logo: '🛡️' },
-  { name: 'Zenith Ventures', logo: '🚀' }
-];
+// Meal Show
+// const partnersList = [
+//   { name: 'Global Tech Corp', logo: '🌐' },
+//   { name: 'Apex Solutions', logo: '⚡' },
+//   { name: 'Vanguard Systems', logo: '🛡️' },
+//   { name: 'Zenith Ventures', logo: '🚀' }
+// ];
+
+const meals: readonly MenuListItem[] = menuList;
+
+// type MealLanguageData = {
+//   entree1: { name: string; desc: string };
+//   entree2: { name: string; desc: string };
+//   side1: { name: string; desc: string };
+// };
+
+// type MealItem = {
+//   En: MealLanguageData;
+//   Ar: MealLanguageData;
+// };
+
+// const meals: MealItem[] = [
+//   {
+//     En: {
+//       entree1: {
+//         name: 'Chicken on girll',
+//         desc: 'A chicken grilled on the grill',
+//     },
+//       entree2: {
+//         name: 'Chicken on girll',
+//         desc: 'A chicken grilled on the grill',
+//     },
+//       side1: {
+//         name: 'tahina',
+//         desc: 'A tahina sauce (sesame seed paste)'
+//       }
+//     },
+//     Ar: {
+//       entree1: {
+//         name: 'دجاج على الشواية',
+//         desc: 'دجاجة مشوية على الشواية',
+//     },
+//     entree2: {
+//         name: 'دجاج على الشواية',
+//         desc: 'دجاجة مشوية على الشواية',
+//     },
+//       side1: {
+//         name: 'طحينه',
+//         desc: 'صوص الطحينه المكون من حبوب السمسم'
+//       }
+//     }
+//   }
+// ]
+
+// Transforms your structured meals into a flat list of individual menu items
+const flattenedMeals = computed(() => {
+  return meals.flatMap(meal => {
+    // Grab the entries for the active language
+    const currentLangData = meal[lang.value]; // or meal[lang] depending on your ref setup
+    
+    // Convert object entries [["entree1", {name, desc}], ["side1", {name, desc}]] into a flat array
+    return Object.values(currentLangData);
+  });
+});
 
 // Reactive State
 const lang = ref<Language>((localStorage.getItem('app_lang') as Language) || 'Ar');
@@ -165,8 +239,13 @@ const getLocalizedText = (service: ServiceItem, key: 'title' | 'desc'): string =
   return service[`${key}${lang.value}`];
 };
 
-const getLocalized = (service: ServiceItem): string => {
+const getLocalizedService = (service: ServiceItem): string => {
   const fileName = `${service.imageName}${lang.value}.png`;
+  return new URL(`/src/assets/${fileName}`, import.meta.url).href;
+};
+
+const getLocalizedMenu = (menu: MenuListItem): string => {
+  const fileName = `${menu['Unique-ID']}${lang.value}.png`;
   return new URL(`/src/assets/${fileName}`, import.meta.url).href;
 };
 
@@ -197,6 +276,15 @@ const handleContactSubmit = (e: Event) => {
   localStorage.setItem('last_contact', JSON.stringify({ name: contactName.value, email: contactEmail.value, date: new Date().toISOString() }));
 };
 </script>
+
+<style scoped>
+.menu-image {
+  width: 100%;             /* Fits the width of its container */
+  aspect-ratio: 1 / 1;    /* Enforces a wide widescreen ratio (or use 1 / 1 for a square) */
+  object-fit: scale-down;       /* Crops the image cleanly to fill the box without distorting */
+  border-radius: 8px;      /* Optional: clean rounded edges */
+}
+</style>
 
 <style scoped>
 .service-image {
@@ -233,22 +321,21 @@ const handleContactSubmit = (e: Event) => {
         <div class="flex items-center space-x-3 cursor-pointer" @click="currentTab = 'home'">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-md">
             <!-- <div class="w-10 h-10 rounded-xl bg-[var(--accent)] flex items-center justify-center shadow-md overflow-hidden"> -->
-            <img :src="logoPath" alt="Logo" class="logo-image"
+            <img :src="Mr_Bukh_logoPath" alt="Logo" class="logo-image"
             />
-            <!-- class="w-10 h-10 object-contain" -->
           </div>
           <span>
             <span class="font-bold text-lg tracking-tight text-(--accent)">Mister </span>
             <span class="font-bold text-lg tracking-tight text-(--accent-border)">Bukhari</span>
           </span>
-          <!-- <span class="font-bold text-lg tracking-tight text-(--text-h)">Mister Bukhari</span> -->
         </div>
 
         <!-- Desktop Nav Items -->
         <nav    class  = "hidden md:flex items-center gap-8 font-medium">
         <button @click = "currentTab = 'visit'"    :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'visit'    }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].visitUs }}</button>
         <button @click = "currentTab = 'home'"     :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'home'     }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].home }}</button>
-        <button @click = "currentTab = 'services'" :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'services' }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].services }}</button>
+        <!-- <button @click = "currentTab = 'services'" :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'services' }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].services }}</button> -->
+        <button @click = "currentTab = 'menu'" :class = "{ 'text-(--accent) text-lg font-semibold': currentTab === 'menu' }" class = "transition-colors hover:text-(--accent)">{{ translations[lang].menu }}</button>
         </nav>
 
         <!-- Controls -->
@@ -345,16 +432,25 @@ const handleContactSubmit = (e: Event) => {
           </div>
         </div>
 
-        <div class="space-y-4 pt-6">
-          <h2 class="text-2xl font-bold text-center text-[var(--text-h)]">{{ translations[lang].ourPartners }}</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div v-for="(partner, idx) in partnersList" :key="idx" class="p-6 rounded-2xl border text-center flex flex-col items-center justify-center space-y-2 shadow-sm bg-[var(--bg)] border-[var(--border)]">
-              <span class="text-3xl">{{ partner.logo }}</span>
-              <span class="font-semibold text-sm text-[var(--text-h)]">{{ partner.name }}</span>
+        <div dir='ltr' class="space-y-4 pt-6">
+          <h2 class="text-2xl font-bold text-center text-[var(--text-h)]">{{ translations[lang].ourTopMeals }}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div v-for="item in meals.slice(0, 3)" :key="item['Unique-ID']" class="rounded-2xl border overflow-hidden shadow-md flex flex-col bg-(--bg) border-(--border)">
+              <img :src="getLocalizedMenu(item)" alt="A picture should be here :D" class="menu-image" />
+              <div class="p-6 flex-1 flex flex-col items-between space-y-4">
+                <div class="space-y-2">
+                  <h3 class="text-xl font-bold text-[var(--text-h)]">{{ lang === 'Ar' ? item.nameAr : item.nameEn }}</h3>
+                  <p class="text-sm opacity-75">{{ lang === 'Ar' ? item.descAr : item.descEn }}</p>
+                </div>
+                <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between">
+                  <span class="text-xs font-semibold opacity-70">{{ translations[lang].priceTag }}</span>
+                  <span class="text-lg font-bold text-(--accent)">&#8385; {{ item['Price-range'] }}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </div> 
 
       <!-- Visit View -->
       <div v-if="currentTab === 'visit'" dir="ltr" class="space-y-8 py-8">
@@ -385,7 +481,7 @@ const handleContactSubmit = (e: Event) => {
       </div>
 
       <!-- Services View -->
-      <div v-if="currentTab === 'services'" dir='ltr' class="space-y-8 py-8">
+      <!-- <div v-if="currentTab === 'services'" dir='ltr' class="space-y-8 py-8">
         <div>
           <h1 class="text-3xl font-extrabold text-[var(--text-h)]">{{ translations[lang].services }}</h1>
           <p class="opacity-80 mt-2">{{ translations[lang].serviceParagraph }}</p>
@@ -393,11 +489,11 @@ const handleContactSubmit = (e: Event) => {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div v-for="service in localServices" :key="service.id" class="rounded-2xl border overflow-hidden shadow-md flex flex-col bg-[var(--bg)] border-[var(--border)]">
             <img
-            :src="getLocalized(service, 'imageUrl')"
-            :alt="getLocalized(service, 'title')"
+            :src="getLocalized(service)"
+            :alt="getLocalized(service)"
             class="service-image"
             />
-            <!-- class="w-full h-48 object-fit" -->
+            <!== class="w-full h-48 object-fit" ==>
 
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-2">
@@ -411,8 +507,33 @@ const handleContactSubmit = (e: Event) => {
             </div>
           </div>
         </div>
+      </div> -->
+
+      <!-- Menu View -->
+      <div v-if="currentTab === 'menu'" dir='ltr' class="space-y-8 py-8">
+        <div>
+          <h1 class="text-3xl font-extrabold text-[var(--text-h)]">{{ translations[lang].menu }}</h1>
+          <p class="opacity-80 mt-2">{{ translations[lang].menuParagraph }}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div v-for="item in meals" :key="item['Unique-ID']" class="rounded-2xl border overflow-hidden shadow-md flex flex-col bg-(--bg) border-(--border)">
+            <img :src="getLocalizedMenu(item)" alt="A picture should be here :D" class="menu-image" />
+            <div class="p-6 flex-1 flex flex-col items-between space-y-4">
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-[var(--text-h)]">{{ lang === 'Ar' ? item.nameAr : item.nameEn }}</h3>
+                <p class="text-sm opacity-75">{{ lang === 'Ar' ? item.descAr : item.descEn }}</p>
+              </div>
+              <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between">
+                <span class="text-xs font-semibold opacity-70">{{ translations[lang].priceTag }}</span>
+                <span class="text-lg font-bold text-(--accent)">&#8385; {{ item['Price-range'] }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
+
+      
       <!-- About View -->
       <div v-if="currentTab === 'about'" class="space-y-8 py-8">
         <div class="rounded-3xl p-8 sm:p-12 border shadow-lg space-y-6 bg-[var(--bg)] border-[var(--border)]">
@@ -488,8 +609,8 @@ const handleContactSubmit = (e: Event) => {
           </button>
         </form>
       </div>
-
     </main>
+
 
     <!-- Floating Contact Button -->
     <!-- <button 
@@ -535,7 +656,7 @@ const handleContactSubmit = (e: Event) => {
       <div class="flex items-center space-x-3 justify-center md:justify-start shrink-0">
         <!-- <div class="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-white font-bold text-sm">E</div> -->
         <!-- logoPath -->
-        <img :src="logoPath" alt="Logo" class="w-8 h-8 object-contain" />
+        <img :src="Mr_Bukh_logoPath" alt="Logo" class="w-8 h-8 object-contain" />
 
         <span class="font-bold text-sm text-[var(--text-h)] leading-none">{{ translations[lang].copyright }}</span>
       </div>
