@@ -41,9 +41,11 @@ const translations = {
     legal: 'Legal & Privacy',
     contactUs: 'Contact Us',
     copyright: '© 2026 Enterprise Template. All rights reserved.',
-    welcomeTitle: 'Professional & Reliable Solutions',
+    welcomeTitle: 'Everything to your desires',
     welcomeSubtitle: 'Discover our premium offerings, explore our physical branches, and connect with our expert team.',
     exploreServices: 'Explore Services',
+    exploreMenu: 'Explore Menu',
+
     findBranches: 'Find Branches',
     ourPartners: 'Our Trusted Partners & Supporters',
     ourTopMeals: 'Our top meals!',
@@ -76,9 +78,11 @@ const translations = {
     legal: 'الشروط والأحكام',
     contactUs: 'اتصل بنا',
     copyright: '.© 2026 جميع الحقوق محفوظة',
-    welcomeTitle: 'حلول مهنية وموثوقة',
+    welcomeTitle: 'لدينا كل مالذ وطاب',
     welcomeSubtitle: 'اكتشف عروضنا المميزة، واستكشف فروعنا الفعلية، وتواصل مع فريقنا الخبير.',
     exploreServices: 'استكشف الخدمات',
+    exploreMenu: 'استكشف المنيو',
+
     findBranches: 'ابحث عن الفروع',
     ourPartners: 'شركاؤنا وداعمونا الموثوقون',
     ourTopMeals: '!أفضل الوجبات',
@@ -413,7 +417,7 @@ const handleContactSubmit = (e: Event) => {
         <div class="page-content items-center justify-center rounded-3xl p-8 sm:p-12 border shadow-lg transition-all bg-[var(--bg)] border-[var(--border)]">
           <div class="items-center justify-center max-w-3xl space-y-6">
             <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--accent-bg)] text-(--accent)">
-              Enterprise Grade Template
+              Title??
             </span>
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-h)]">
               {{ translations[lang].welcomeTitle }}
@@ -423,7 +427,7 @@ const handleContactSubmit = (e: Event) => {
             </p>
             <div class="items-center justify-center flex flex-wrap gap-4 pt-4">
               <button @click="currentTab = 'services'" class="px-6 py-3 rounded-xl font-semibold bg-[var(--accent)] hover:opacity-90 text-white shadow-lg transition-transform hover:-translate-y-0.5">
-                {{ translations[lang].exploreServices }}
+                {{ translations[lang].exploreMenu }}
               </button>
               <button @click="currentTab = 'visit'" class="px-6 py-3 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent-bg)] transition-all text-[var(--text)]">
                 {{ translations[lang].findBranches }}
