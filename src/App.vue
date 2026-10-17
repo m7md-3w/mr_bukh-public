@@ -426,7 +426,7 @@ const handleContactSubmit = (e: Event) => {
               {{ translations[lang].welcomeSubtitle }}
             </p>
             <div class="items-center justify-center flex flex-wrap gap-4 pt-4">
-              <button @click="currentTab = 'services'" class="px-6 py-3 rounded-xl font-semibold bg-[var(--accent)] hover:opacity-90 text-white shadow-lg transition-transform hover:-translate-y-0.5">
+              <button @click="currentTab = 'menu'" class="px-6 py-3 rounded-xl font-semibold bg-[var(--accent)] hover:opacity-90 text-white shadow-lg transition-transform hover:-translate-y-0.5">
                 {{ translations[lang].exploreMenu }}
               </button>
               <button @click="currentTab = 'visit'" class="px-6 py-3 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent-bg)] transition-all text-[var(--text)]">
