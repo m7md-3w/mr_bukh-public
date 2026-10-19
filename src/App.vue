@@ -7,7 +7,7 @@ import { OuterExpressionKinds } from 'typescript';
 
 type Language = 'En' | 'Ar';
 type Theme = 'light' | 'dark';
-// type Tab = 'home' | 'visit' | 'services' | 'about' | 'faq' | 'legal' | 'contact';
+type Tab = 'home' | 'visit' | 'services' | 'about' | 'faq' | 'legal' | 'contact';
 
 // interface LocationItem {
 //   id: string;
@@ -229,12 +229,16 @@ const flattenedMeals = computed(() => {
     return Object.values(currentLangData);
   });
 });
+const storedLang = localStorage.getItem('app_lang');
+const lang = ref<Language>(storedLang === 'En' || storedLang === 'Ar' ? storedLang : 'Ar');
 
-// Reactive State
-const lang = ref<Language>((localStorage.getItem('app_lang') as Language) || 'Ar');
-const theme = ref<Theme>((localStorage.getItem('app_theme') as Theme) || 'light');
-// const currentTab = ref<Tab>('home');
-const currentTab = ref(localStorage.getItem('current_tab') || 'home');
+const storedTheme = localStorage.getItem('app_theme');
+const theme = ref<Theme>(storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'light');
+
+const validTabs = ['home', 'visit', 'services', 'menu', 'about', 'faq', 'legal', 'contact'];
+const storedTab = localStorage.getItem('current_tab');
+const currentTab = ref<string>(storedTab && validTabs.includes(storedTab) ? storedTab : 'home');
+
 const isDrawerOpen = ref(false);
 
 // const servicePath = new URL(translations.)
@@ -393,17 +397,16 @@ const handleContactSubmit = (e: Event) => {
           </button>
           <button @click="isDrawerOpen = false" class="p-2 rounded-lg hover:bg-[var(--accent-bg)] text-[var(--text)]">✕</button>
         </div>
-        <div class="flex-1 p-4 space-y-3 flex flex-col">
-          <button @click="currentTab = 'home'; isDrawerOpen = false" :class="currentTab === 'home' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang].home }}</button>
-          <button @click="currentTab = 'visit'; isDrawerOpen = false" :class="currentTab === 'visit' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang].visitUs }}</button>
-          <button @click="currentTab = 'services'; isDrawerOpen = false" :class="currentTab === 'services' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang].services }}</button>
-          
-          <!-- <span role="separator" class="text-[var(--border)] select-none" aria-hidden="true">•</span> -->
-          <span role="separator" class="w-full h-px bg-[var(--border)] select-none" aria-hidden="true"></span>
-          
-          <button @click="currentTab = 'about'; isDrawerOpen = false" :class="currentTab === 'about' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang].aboutUs }}</button>
-          <button @click="currentTab = 'faq'; isDrawerOpen = false" :class="currentTab === 'faq' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang].faq }}</button>
-        </div>
+          <div class="flex-1 p-4 space-y-3 flex flex-col">
+            <button @click="currentTab = 'home'; isDrawerOpen = false" :class="currentTab === 'home' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang]?.home }}</button>
+            <button @click="currentTab = 'visit'; isDrawerOpen = false" :class="currentTab === 'visit' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang]?.visitUs }}</button>
+            <button @click="currentTab = 'services'; isDrawerOpen = false" :class="currentTab === 'services' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang]?.services }}</button>
+            
+            <span role="separator" class="w-full h-px bg-[var(--border)] select-none" aria-hidden="true"></span>
+            
+            <button @click="currentTab = 'about'; isDrawerOpen = false" :class="currentTab === 'about' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang]?.aboutUs }}</button>
+            <button @click="currentTab = 'faq'; isDrawerOpen = false" :class="currentTab === 'faq' ? 'bg-[var(--accent)] text-white' : 'hover:bg-[var(--accent-bg)]'" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl font-medium transition-colors">{{ translations[lang]?.faq }}</button>
+          </div>
         <div class="p-4 border-t border-[var(--border)] text-xs text-center opacity-70">
           {{ translations[lang].copyright }}
         </div>
