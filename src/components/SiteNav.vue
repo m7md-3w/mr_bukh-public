@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
     <div class="container-page flex h-[4.5rem] items-center justify-between gap-3">
       <a href="#home" class="flex min-w-0 items-center gap-2.5" :aria-label="`${t.brandFirst} ${t.brandSecond}`">
         <img :src="icon" alt="" width="44" height="44" class="h-11 w-11 shrink-0 rounded-full bg-[#fff7ea] ring-2 ring-line" />
-        <span class="truncate font-display text-xl leading-none sm:text-2xl">
+        <span class="truncate py-2 font-display text-xl leading-normal sm:text-2xl">
           <span class="text-brand-ink dark:text-ink">{{ t.brandFirst }}</span>
           {{ ' ' }}
           <span class="text-accent-ink">{{ t.brandSecond }}</span>
