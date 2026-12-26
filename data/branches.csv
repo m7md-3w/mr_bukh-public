@@ -1,0 +1,4 @@
+id,brand,nameEn,nameAr,addressEn,addressAr,hoursEn,hoursAr,phone,mapUrl
+branch-1,مستر بخاري,Branch No. 1,فرع رقم 1,"King Fahd Road, Hautat Sudair","طريق الملك فهد، حوطة سدير",Daily 11:00 AM - 1:00 AM,يوميا 11:00 ص - 1:00 ص,+966 11 234 5678,https://maps.google.com
+branch-2,نكهة الشواية,Branch No. 2 (placeholder),فرع رقم 2 (مؤقت),"Placeholder street, Placeholder city","شارع مؤقت، مدينة مؤقتة",Daily 11:00 AM - 1:00 AM,يوميا 11:00 ص - 1:00 ص,+966 11 000 0000,https://maps.google.com
+branch-3,الحمراء البخاري,Branch No. 3 (placeholder),فرع رقم 3 (مؤقت),"Placeholder street, Placeholder city","شارع مؤقت، مدينة مؤقتة",Daily 11:00 AM - 1:00 AM,يوميا 11:00 ص - 1:00 ص,+966 11 000 0000,https://maps.google.com

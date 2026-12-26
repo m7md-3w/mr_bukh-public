@@ -1,0 +1,11 @@
+id,categoryEn,categoryAr,nameEn,nameAr,descEn,descAr,price,featured
+main-1,Grill,المشويات,Whole Grilled Chicken with Rice,حبة على الشواية مع الرز,"A whole chicken off the grill, served with the rice of your choice.","حبة دجاج على الشواية، تقدم مع الرز الذي تختاره.",40-48,yes
+main-2,Grill,المشويات,Half Grilled Chicken with Rice,نصف حبة على الشواية مع الرز,"Half a chicken off the grill, served with the rice of your choice.","نصف دجاجة على الشواية، تقدم مع الرز الذي تختاره.",20-24,yes
+main-3,Grill,المشويات,Quarter Grilled Chicken with Rice,ربع حبة على الشواية مع الرز,"PLACEHOLDER - a quarter chicken with rice, a light meal for one.","نص مؤقت - ربع دجاجة مع الرز، وجبة خفيفة لشخص واحد.",12-14,yes
+rice-1,Rice,الرز,Bukhari Rice,رز بخاري,"PLACEHOLDER - long-grain rice cooked in spiced chicken broth with carrots and raisins.","نص مؤقت - رز طويل الحبة مطبوخ بمرق الدجاج والبهارات مع الجزر والزبيب.",8-12,yes
+rice-2,Rice,الرز,Mandi Rice,رز مندي,"PLACEHOLDER - smoky, lightly spiced rice.","نص مؤقت - رز مدخن بنكهة خفيفة من البهارات.",8-12,no
+side-1,Sides,الأطباق الجانبية,Tahini Sauce,طحينة,"PLACEHOLDER - smooth sesame sauce with lemon.","نص مؤقت - صوص السمسم الناعم مع الليمون.",2,no
+side-2,Sides,الأطباق الجانبية,Daqoos Tomato Salsa,دقوس,"PLACEHOLDER - fresh tomato and chilli salsa, made daily.","نص مؤقت - صلصة الطماطم والفلفل الطازجة، تحضر يوميا.",2,yes
+side-3,Sides,الأطباق الجانبية,Green Salad,سلطة خضراء,"PLACEHOLDER - crisp cucumber, tomato and lettuce.","نص مؤقت - خيار وطماطم وخس طازج.",5,no
+drink-1,Drinks,المشروبات,Soft Drink,مشروب غازي,"PLACEHOLDER - chilled can of your choice.","نص مؤقت - علبة باردة من اختيارك.",3,no
+drink-2,Drinks,المشروبات,Laban,لبن,"PLACEHOLDER - cold salted yoghurt drink.","نص مؤقت - لبن بارد.",3,yes

@@ -1,10 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mister Bukhari</title>
+    <meta name="description" content="مستر بخاري - دجاج على الشواية ورز بخاري. Mister Bukhari - grilled chicken and Bukhari rice." />
+    <meta name="theme-color" content="#AE2620" />
+    <title>مستر بخاري | Mister Bukhari</title>
+    <script>
+      // Apply the saved theme and language before first paint so nothing flashes.
+      (function () {
+        var theme = null, lang = null
+        try {
+          theme = localStorage.getItem('app_theme')
+          lang = localStorage.getItem('app_lang')
+        } catch (e) {}
+        // A link can force a language: ?lang=en or ?lang=ar
+        var asked = new URLSearchParams(location.search).get('lang')
+        if (asked === 'en') lang = 'En'
+        if (asked === 'ar') lang = 'Ar'
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        var root = document.documentElement
+        if (theme === 'dark') root.classList.add('dark')
+        if (lang === 'En') { root.lang = 'en'; root.dir = 'ltr' }
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>
