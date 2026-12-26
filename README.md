@@ -1,3 +1,7 @@
+**Live site: https://mr-bukh.vercel.app**
+
+![Mister Bukhari home page](docs/screenshot.png)
+
 # Mister Bukhari
 
 One-page website for the restaurant: hero, menu preview, story, branch locations and footer.
